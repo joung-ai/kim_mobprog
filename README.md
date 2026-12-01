@@ -34,7 +34,7 @@ The 20 notifications are made with List.generate. It mixes the names from the po
 
 **Challenges and how I fixed them**
 
-- Dates: every post needed a date. I saved a real date for each post and made a formatDate function that shows text like 2 hours ago or November 28.
+- every post needed a date. I saved a real date for each post and made a formatDate function that shows text like 2 hours ago or November 28.
 - Picture, placeholder or none: I used if and else inside the card, so it shows the picture first, then the placeholder, and nothing if the post has neither.
-- Bottom navigation: the pages and the titles must be in the same order as the bottom items, or the wrong page shows. I kept them in the same order.
+- the pages and the titles must be in the same order as the bottom items, or the wrong page shows. I kept them in the same order.
 - Long notification text pushed the icon off the screen. I fixed it by putting the text inside Expanded.

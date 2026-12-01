@@ -1,5 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kim_mobprog/constants.dart';
+import 'package:kim_mobprog/utils/date_formatter.dart';
 import 'package:kim_mobprog/widgets/custom_text.dart';
 import 'package:kim_mobprog/widgets/post_action_button.dart';
 import 'package:kim_mobprog/widgets/post_image.dart';
@@ -9,12 +10,14 @@ import 'package:material_ui/material_ui.dart';
 class NewsfeedCard extends StatefulWidget {
   final String userName;
   final String postContent;
-  final String date;
+  final DateTime date;
   final int? numOfLikes;
   final int? numOfComments;
   final int? numOfShares;
   // Post image: leave null for a text-only post.
   final String? imagePath;
+  // Shows a placeholder box when there is no real picture yet.
+  final bool hasPlaceholder;
   // Profile picture: leave null to show the user's initial.
   final String? profileImagePath;
   const NewsfeedCard({
@@ -26,6 +29,7 @@ class NewsfeedCard extends StatefulWidget {
     this.numOfComments,
     this.numOfShares,
     this.imagePath,
+    this.hasPlaceholder = false,
     this.profileImagePath,
   });
 
@@ -53,6 +57,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
     final actionColor = Colors.grey[700]!;
 
     return Card(
+      color: Colors.white,
       margin: EdgeInsets.all(screenUtilSp),
       child: Padding(
         padding: EdgeInsets.all(screenUtilSp),
@@ -82,7 +87,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         CustomText(
-                          text: widget.date,
+                          text: formatDate(widget.date),
                           fontSize: ScreenUtil().setSp(12),
                           color: Colors.grey,
                         ),
@@ -108,9 +113,20 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            // Enhancement 1: image area is shown only when the post has an image
+            // Enhancement 1: a post can have a picture, a placeholder, or none
             if (widget.imagePath != null)
-              PostImage(imagePath: widget.imagePath!),
+              PostImage(imagePath: widget.imagePath!)
+            else if (widget.hasPlaceholder)
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  vertical: ScreenUtil().setHeight(5),
+                ),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: ScreenUtil().setHeight(250),
+                  child: const Placeholder(color: fbLightPrimary),
+                ),
+              ),
 
             // Number of likes, comments and shares
             Padding(

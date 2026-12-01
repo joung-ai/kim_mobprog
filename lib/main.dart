@@ -1,6 +1,9 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:kim_mobprog/constants.dart';
 import 'package:kim_mobprog/screens/home_screen.dart';
 import 'package:kim_mobprog/screens/newsfeed_screen.dart';
+import 'package:kim_mobprog/screens/notification_screen.dart';
+import 'package:kim_mobprog/screens/profile_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -19,11 +22,13 @@ class MainApp extends StatelessWidget {
       builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: "Facebook Replication",
+          title: appName,
           initialRoute: "/home",
           routes: {
             "/newsfeed": (context) => const NewsfeedScreen(),
             "/home": (context) => const HomeScreen(),
+            "/notifications": (context) => const NotificationScreen(),
+            "/profile": (context) => const ProfileScreen(),
           },
         );
       },

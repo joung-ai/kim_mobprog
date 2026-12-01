@@ -31,7 +31,7 @@ class UserAvatar extends StatelessWidget {
 
     return CircleAvatar(
       radius: size,
-      backgroundColor: fbLightPrimary,
+      backgroundColor: fbSecondary,
       child: CustomText(
         text: name.isNotEmpty ? name[0].toUpperCase() : '?',
         fontSize: size,

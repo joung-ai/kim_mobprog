@@ -1,4 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:kim_mobprog/data/notifications.dart';
 import 'package:kim_mobprog/widgets/notification.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,15 +16,21 @@ class _NotificationScreenState extends State<NotificationScreen> {
     return Container(
       color: Colors.white,
       width: ScreenUtil().screenWidth,
-      child: Column(
-        children: [
-          NotificationWidget(
-            description: 'Sample description',
-            post: 'Sample Post',
-            name: 'Sample Name',
-          ),
-          Divider(),
-        ],
+      // Builds one NotificationWidget for each item in the list (scrollable).
+      child: ListView.separated(
+        itemCount: notifications.length,
+        separatorBuilder: (context, index) => const Divider(height: 1),
+        itemBuilder: (context, index) {
+          final notification = notifications[index];
+          return NotificationWidget(
+            name: notification.name,
+            post: notification.post,
+            description: notification.description,
+            date: notification.date,
+            profileImagePath: notification.profileImagePath,
+            isRead: notification.isRead,
+          );
+        },
       ),
     );
   }

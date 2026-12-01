@@ -16,6 +16,8 @@ Each post can have an imagePath. If the post has an imagePath, the picture is sh
 2. Avatar: UserAvatar shows the profile picture of the user, or the first letter of the name if there is no picture.
 3. Like and Comment buttons: PostActionButton is one widget used for the Like, Comment and Share buttons.
 
+-------------------------------------
+
 ## Lab Activity 2: discussion
 
 **How did I make the posts and notifications efficiently?**
@@ -38,3 +40,5 @@ The 20 notifications are made with List.generate. It mixes the names from the po
 - Picture, placeholder or none: I used if and else inside the card, so it shows the picture first, then the placeholder, and nothing if the post has neither.
 - the pages and the titles must be in the same order as the bottom items, or the wrong page shows. I kept them in the same order.
 - Long notification text pushed the icon off the screen. I fixed it by putting the text inside Expanded.
+
+----------------------------------------------------
